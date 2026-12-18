@@ -1,0 +1,345 @@
+body {
+    background-color: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 40px;
+   
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    margin: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+.ticket-card {
+    background-color: white;
+    color: #222;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 700px;
+    text-align: left;
+}
+
+.ticket-card pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.stat-card {
+    background-color: white;
+    color: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+    color: #2563eb;
+}
+
+.resolution-progress {
+    width: 100%;
+    height: 12px;
+    margin-top: 15px;
+    accent-color: #22c55e;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0f172a;
+    padding: 20px 30px;
+}
+
+.nav-brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #60a5fa;
+}
+
+.stat-card {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+}
+
+.stat-card:nth-child(1) p {
+    color: #60a5fa;
+}
+
+.stat-card:nth-child(2) p {
+    color: #fbbf24;
+}
+
+.stat-card:nth-child(3) p {
+    color: #a78bfa;
+}
+
+.stat-card:nth-child(4) p {
+    color: #4ade80;
+}
+
+.stat-card:nth-child(5) p {
+    color: #f87171;
+}
+
+.stat-card:nth-child(6) p {
+    color: #4ade80;
+}
+
+.dashboard-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.primary-btn {
+    background-color: #2563eb;
+}
+
+.primary-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.secondary-btn {
+    background-color: #334155;
+}
+
+.secondary-btn:hover {
+    background-color: #475569;
+}
+
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .stat-card p {
+        font-size: 26px;
+    }
+}
+
+.ticket-form {
+    background-color: #1e293b;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.ticket-form label {
+    display: block;
+    color: #f8fafc;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.ticket-form input,
+.ticket-form textarea,
+.ticket-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    background-color: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.ticket-form input:focus,
+.ticket-form textarea:focus,
+.ticket-form select:focus {
+    border-color: #60a5fa;
+    outline: 2px solid #60a5fa;
+}
+
+.filter-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 20px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.filter-form input,
+.filter-form select {
+    background-color: #0f172a;
+    color: white;
+    padding: 12px;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.filter-form button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filter-form button:hover {
+    background-color: #1d4ed8;
+}
+
+.ticket-card {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-left: 4px solid #60a5fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.ticket-card pre {
+    color: #e2e8f0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.ticket-card:hover {
+    border-left-color: #4ade80;
+}
+
+.status-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #334155;
+}
+
+.status-form select {
+    background-color: #0f172a;
+    color: white;
+    padding: 10px 15px;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    font-size: 14px;
+    max-width: 100%;
+}
+
+.status-form button {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.status-form button:hover {
+    background-color: #1d4ed8;
+}
+
+.status-form select:focus {
+    outline: 2px solid #60a5fa;
+}

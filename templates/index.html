@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechDesk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        TechDesk
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/create_ticket">Create Ticket</a>
+        <a href="/view_tickets">View Tickets</a>
+    </div>
+</nav>
+
+
+    <h1>Welcome to TechDesk</h1>
+   <div class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3>Total Tickets</h3>
+        <p>{{ total_tickets }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Open Tickets</h3>
+        <p>{{ open_tickets }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>In Progress</h3>
+        <p>{{ in_progress_tickets }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Resolved Tickets</h3>
+        <p>{{ resolved_tickets }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>High Priority Tickets</h3>
+        <p>{{ high_priority_tickets }}</p>
+    </div>
+
+    
+
+<div class="stat-card">
+    <h3>Resolution Rate</h3>
+    <p>{{ resolution_rate }}%</p>
+
+    <progress class="resolution-progress"
+              value="{{ resolution_rate }}"
+              max="100">
+    </progress>
+</div>
+
+</div>
+
+
+</div>
+
+
+    <p>Your IT Support and Ticket Management System.</p>
+
+    <h2>IT Support Menu</h2>
+
+    <div class="dashboard-actions">
+    <a href="/create_ticket" class="action-btn primary-btn">
+        + Create Ticket
+    </a>
+
+    <a href="/view_tickets" class="action-btn secondary-btn">
+        View Tickets
+    </a>
+</div>
+
+
+
+</body>
+</html>

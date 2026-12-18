@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Support Tickets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        TechDesk
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/create_ticket">Create Ticket</a>
+        <a href="/view_tickets">View Tickets</a>
+    </div>
+</nav>
+
+ 
+    <h1>View Support Tickets</h1>
+    <form action="/view_tickets" method="GET" class="search-form filter-form">
+      
+        <input type="text" name="search"
+       placeholder="Search support tickets..."
+       value="{{ search }}">
+      
+       
+<select name="status">
+    <option value=""
+        {% if status == "" %}selected{% endif %}>
+        All Statuses
+    </option>
+
+    <option value="Open"
+        {% if status == "Open" %}selected{% endif %}>
+        Open
+    </option>
+
+    <option value="In Progress"
+        {% if status == "In Progress" %}selected{% endif %}>
+        In Progress
+    </option>
+
+    <option value="Resolved"
+        {% if status == "Resolved" %}selected{% endif %}>
+        Resolved
+    </option>
+</select>
+
+    
+<select name="priority">
+    <option value=""
+        {% if priority == "" %}selected{% endif %}>
+        All Priorities
+    </option>
+
+    <option value="Low"
+        {% if priority == "Low" %}selected{% endif %}>
+        Low
+    </option>
+
+    <option value="Medium"
+        {% if priority == "Medium" %}selected{% endif %}>
+        Medium
+    </option>
+
+    <option value="High"
+        {% if priority == "High" %}selected{% endif %}>
+        High
+    </option>
+</select>
+
+      
+        <button type="submit">Search</button>
+   
+    </form>
+  
+    <p>Tickets found: {{ tickets | length }}</p>
+
+{% if not tickets %}
+    <p>No tickets found.</p>
+{% endif %}
+
+   
+{% for ticket in tickets %}
+    <div class="ticket-card">
+        <pre>{{ ticket }}</pre>
+
+        {% if ticket.startswith("Ticket ID: ") and "\nStatus: " in ticket %}
+
+            <form action="/update_ticket" method="POST" class="status-form">
+
+                <input type="hidden" name="ticket_id"
+                       value="{{ ticket.splitlines()[0].split(': ', 1)[1] }}">
+
+                <select name="status">
+
+                    <option value="Open"
+                        {% if "Status: Open" in ticket.splitlines() %}selected{% endif %}>
+                        Open
+                    </option>
+
+                    <option value="In Progress"
+                        {% if "Status: In Progress" in ticket.splitlines() %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="Resolved"
+                        {% if "Status: Resolved" in ticket.splitlines() %}selected{% endif %}>
+                        Resolved
+                    </option>
+
+                </select>
+
+                <button type="submit">Update Status</button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+{% endfor %}
+
+    
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>
